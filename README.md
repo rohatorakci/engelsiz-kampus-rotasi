@@ -6,7 +6,8 @@ Kampüste iki nokta arasındaki en uygun yaya yolunu, kullanıcının hareket du
 uygulamasıdır. Tekerlekli sandalye, görme engelli ve yürüme güçlüğü profilleri vardır. Merdiven
 ve yol çalışması gibi engeller, kendi yazdığımız A* algoritmasında yol maliyetine katılır.
 
-**Durum:** Kampüs yol verisi ve rota algoritması hazır. API ve harita geliştiriliyor.
+**Durum:** Kampüs yol verisi, rota algoritması ve engel bildirme API'si hazır. Rota API'si ve
+harita geliştiriliyor.
 
 ## Canlı Erişim
 
@@ -16,6 +17,9 @@ ve yol çalışması gibi engeller, kendi yazdığımız A* algoritmasında yol 
 Ücretsiz sunucu uyku modundaysa ilk açılış yaklaşık bir dakika sürebilir.
 
 ## Kurulum ve Çalıştırma
+
+Önce `.env.example` dosyasını `.env` adıyla kopyalayın. Engel kaldırmayı deneyecekseniz `ADMIN_KEY`
+değerini doldurun, diğer değerler boş kalabilir.
 
 ### Docker ile
 
@@ -29,11 +33,12 @@ docker compose up --build
 python -m venv .venv
 .venv\Scripts\activate        # macOS ve Linux: source .venv/bin/activate
 pip install -r requirements-dev.txt
-uvicorn src.main:app --reload
+uvicorn src.main:app --reload --env-file .env
 ```
 
-Uygulama iki durumda da http://localhost:8000 adresinde açılır. `DATABASE_URL` verilmezse yerel
-SQLite dosyası kullanılır.
+Uygulama iki durumda da http://localhost:8000 adresinde açılır. API adresleri
+http://localhost:8000/docs sayfasından denenebilir. `DATABASE_URL` verilmezse yerel SQLite dosyası
+kullanılır.
 
 ### Testler
 

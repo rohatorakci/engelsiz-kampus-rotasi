@@ -1,8 +1,8 @@
 # Sistem Mimarisi ve Tasarım
 
 Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla uygulama iskeleti, veritabanı
-bağlantısı, `/health` adresi, kampüs grafı ve rota algoritması hazırdır. Rota henüz API'ye ve
-haritaya bağlanmadı.
+bağlantısı, `/health` adresi, kampüs grafı, rota algoritması ve engel API'si hazırdır. Rota henüz
+API'ye ve haritaya bağlanmadı.
 
 ## Sistem Mimarisi
 
@@ -88,14 +88,14 @@ erDiagram
         float lat
         float lon
         string note
-        string status
         datetime created_at
         datetime resolved_at
     }
 ```
 
 `OBSTACLES` PostgreSQL tablosudur. `NODES` ve `EDGES` graf dosyasından belleğe okunur (ADR-02).
-Engelin hangi kenara düştüğü kaydedilmez, konumundan hesaplanır. Böylece graf yeniden
+`resolved_at` boşsa engel
+hâlâ yerindedir. Engelin hangi kenara düştüğü kaydedilmez, konumundan hesaplanır. Böylece graf yeniden
 üretildiğinde eski bildirimler bozulmaz.
 
 ## API Özeti
@@ -104,11 +104,14 @@ Engelin hangi kenara düştüğü kaydedilmez, konumundan hesaplanır. Böylece 
 | --- | --- | --- | --- | --- |
 | `GET /health` | Uygulama ve veritabanı durumu | 200 | | Çalışıyor |
 | `GET /api/campus` | Kampüs adı, merkezi ve sınırları | 200 | | Planlandı |
-| `GET /api/obstacles` | Etkin engeller | 200 | | Planlandı |
-| `POST /api/obstacles` | Engel bildirme | 201 | 422: kampüs dışında veya hatalı tür | Planlandı |
-| `DELETE /api/obstacles/{id}` | Engeli giderildi olarak işaretleme | 204 | 401: yanlış anahtar, 404: kayıt yok | Planlandı |
+| `GET /api/obstacles` | Etkin engeller | 200 | | Çalışıyor |
+| `POST /api/obstacles` | Engel bildirme | 201 | 409: 10 m içinde aynı türde engel var, 422: yola 30 m'den uzak veya hatalı veri | Çalışıyor |
+| `DELETE /api/obstacles/{id}` | Engeli giderildi olarak işaretleme | 204 | 401: yanlış anahtar, 404: kayıt yok | Çalışıyor |
 | `POST /api/routes` | Profile göre rota | 200 | 404: uygun yol yok, 422: kampüs dışında | Planlandı |
 | `POST /api/routes/compare` | A\* ve Dijkstra karşılaştırması | 200 | `POST /api/routes` ile aynı | Planlandı |
+
+Veritabanına ulaşılamazsa engel adresleri 503 döner. Engel kaldırma, `X-Admin-Key` başlığındaki
+anahtarı `ADMIN_KEY` ortam değişkeniyle karşılaştırır; değişken boşsa kaldırma kapalıdır.
 
 `/health`, veritabanı kapalıyken de 200 döner ve `database` alanında `error` yazar. Harita ve
 rota hesabı veritabanı olmadan da çalışabileceği için uygulama bu durumda kapalı sayılmaz.
