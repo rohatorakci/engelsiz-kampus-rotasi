@@ -5,14 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Engelsiz Kampüs Rotası</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <link rel="stylesheet" href="/static/style.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <script src="/static/app.js" type="module"></script>
   </head>
-  <body>
-    <main>
+  <body class="app">
+    <main class="panel">
       <h1>Engelsiz Kampüs Rotası</h1>
-      <p>Kampüste sana uygun, engelsiz yolu bulan harita. Harita ekranı geliştiriliyor.</p>
-      <p>Sistem durumu: <strong id="health" role="status">kontrol ediliyor</strong></p>
+      <p id="campus-name" class="muted"></p>
+
+      <form id="route-form">
+        <div class="field">
+          <label for="start">Nereden?</label>
+          <div class="row">
+            <select id="start" required></select>
+            <button type="button" data-pick="start" aria-label="Başlangıcı haritadan seç">Haritadan</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="end">Nereye?</label>
+          <div class="row">
+            <select id="end" required></select>
+            <button type="button" data-pick="end" aria-label="Varışı haritadan seç">Haritadan</button>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Kimin için?</legend>
+          <label><input type="radio" name="profile" value="wheelchair" checked /> Tekerlekli sandalye</label>
+          <label><input type="radio" name="profile" value="visually_impaired" /> Görme engelli</label>
+          <label><input type="radio" name="profile" value="walking_difficulty" /> Yürüme güçlüğü</label>
+        </fieldset>
+        <button class="primary">Rota bul</button>
+      </form>
+
+      <section id="result" role="status"></section>
+
+      <details id="report">
+        <summary>Engel bildir</summary>
+        <form id="report-form">
+          <div class="field">
+            <label for="type">Ne var?</label>
+            <select id="type" required></select>
+          </div>
+          <div class="field">
+            <label for="note">Not (isteğe bağlı)</label>
+            <input id="note" maxlength="200" autocomplete="off" />
+          </div>
+          <button type="button" data-pick="obstacle">Yerini haritadan seç</button>
+          <button class="primary">Bildir</button>
+        </form>
+        <p id="report-result" role="status"></p>
+      </details>
+
+      <p class="muted">
+        Haritada rampa ve zemin bilgisi eksik olabilir. Yola çıkmadan önce çevrenizi kontrol edin.
+      </p>
     </main>
-    <script src="/static/app.js" defer></script>
+
+    <div class="map-area">
+      <div id="map" aria-label="Kampüs haritası"></div>
+      <div id="pick-bar" hidden>
+        <p id="pick-text" role="status"></p>
+        <button type="button" id="pick-centre">Haritanın ortasını seç</button>
+        <button type="button" id="pick-cancel">Vazgeç</button>
+      </div>
+    </div>
+
+    <dialog id="resolve-dialog" aria-labelledby="resolve-title">
+      <form id="resolve-form">
+        <h2 id="resolve-title">Engel giderildi mi?</h2>
+        <div class="field">
+          <label for="admin-key">Yönetici anahtarı</label>
+          <input id="admin-key" type="password" autocomplete="off" required />
+        </div>
+        <p id="resolve-result" role="alert"></p>
+        <button class="primary">Haritadan kaldır</button>
+        <button type="button" id="resolve-cancel">Vazgeç</button>
+      </form>
+    </dialog>
   </body>
 </html>
