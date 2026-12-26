@@ -23,8 +23,8 @@ kampüsün seçildiği ADR-05'te açıklanır.
 
 ## Kullanıcı Hikayeleri
 
-1. Tekerlekli sandalye kullanan bir öğrenci olarak, Kütüphane'den İnsan ve Toplum Bilimleri
-   Fakültesi'ne merdivensiz yolu görmek istiyorum; böylece yarı yoldan dönmek zorunda kalmam.
+1. Tekerlekli sandalye kullanan bir öğrenci olarak, Yurt Yemekhanesi'nden Öğrenci Sosyal
+   Tesisleri'ne merdivensiz yolu görmek istiyorum; böylece yarı yoldan dönmek zorunda kalmam.
 2. Yürüme güçlüğü çeken bir ziyaretçi olarak, önerilen yolun en kısa yoldan ne kadar uzun
    olduğunu görmek istiyorum; böylece hangisini seçeceğime karar veririm.
 3. Kampüste yürüyen biri olarak, gördüğüm yol çalışmasını haritada işaretlemek istiyorum;

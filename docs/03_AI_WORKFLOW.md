@@ -41,3 +41,14 @@ Diğer üyeler kullandıkları aracı buraya ekler.
   edilmeseydi GitHub Actions hiç çalışmayacaktı.
 - **Düzeltme:** Dosyalar kök dizine taşındı, boş klasör silindi.
 - **Ders:** YZ dosya oluşturduktan sonra dizin yapısını kontrol ediyoruz.
+
+### 3. Veriye bakmadan örnek senaryo yazma (26 Aralık 2026)
+
+- **Ne oldu:** Araç, PRD'ye merdivensiz rota örneği olarak Kütüphane ile İnsan ve Toplum
+  Bilimleri Fakültesi arasını yazdı. Demo videosu görevine de aynı örneği koydu.
+- **Nasıl fark edildi:** Algoritma gerçek harita verisiyle denenince bu iki bina arasında
+  merdivenli ve merdivensiz yolun aynı olduğu görüldü (ikisi de 366 m). Videoda profil farkı
+  hiç görünmeyecekti.
+- **Düzeltme:** Bütün bina çiftleri karşılaştırıldı. Örnek, en kısa yolun 545 m, merdivensiz
+  yolun 1214 m olduğu Yurt Yemekhanesi ile Öğrenci Sosyal Tesisleri olarak değiştirildi.
+- **Ders:** YZ'nin yazdığı örnek senaryoları gerçek veriyle denemeden dokümana almıyoruz.
