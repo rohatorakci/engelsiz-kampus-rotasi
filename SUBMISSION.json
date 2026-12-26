@@ -1,9 +1,9 @@
 {
   "project_name": "Engelsiz Kampüs Rotası - Profile Göre Erişilebilir Yaya Rotası",
-  "live_url": "DOLDURULACAK",
-  "health_endpoint": "DOLDURULACAK",
+  "live_url": "https://engelsiz-kampus-rotasi.onrender.com",
+  "health_endpoint": "https://engelsiz-kampus-rotasi.onrender.com/health",
   "repo_url": "https://github.com/rohatorakci/engelsiz-kampus-rotasi",
-  "ci_run_url": "DOLDURULACAK",
+  "ci_run_url": "https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/runs/51965712403",
   "demo_video_url": "DOLDURULACAK",
   "demo_timestamps": {
     "live_product_walkthrough": "DOLDURULACAK",
