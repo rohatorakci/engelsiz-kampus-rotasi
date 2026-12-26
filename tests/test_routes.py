@@ -137,3 +137,31 @@ def test_drawn_points_follow_the_route_in_both_directions():
         assert (points[0], points[-1]) == (graph.nodes[start], graph.nodes[end])
         drawn = sum(distance_m(a, b) for a, b in zip(points, points[1:], strict=False))
         assert drawn == pytest.approx(route.length_m, abs=0.01 * len(route.edges))
+
+
+def compare(client, start=PLACES[CANTEEN], end=PLACES[SOCIAL]):
+    body = {"start": as_json(start), "end": as_json(end), "profile": "wheelchair"}
+    return client.post(f"{URL}/compare", json=body)
+
+
+def test_comparison_solves_the_same_query_with_both_algorithms(client):
+    body = compare(client).json()
+    dijkstra, a_star_result = body["results"]
+    assert (dijkstra["algorithm"], a_star_result["algorithm"]) == ("dijkstra", "a_star")
+    assert dijkstra["length_m"] == a_star_result["length_m"] == find(client).json()["length_m"]
+    assert len(a_star_result["visited"]) < len(dijkstra["visited"]) <= body["total_nodes"]
+    assert all(result["duration_ms"] > 0 for result in body["results"])
+
+
+def test_comparison_takes_reported_obstacles_into_account(client):
+    before = compare(client).json()["results"][0]["length_m"]
+    report_on(client, middle_of(find(client).json()), "construction")
+    assert compare(client).json()["results"][0]["length_m"] > before
+
+
+def test_comparison_explains_why_there_is_no_route(client):
+    start, only_way = dead_end()
+    report_on(client, only_way, "construction")
+    response = compare(client, start=start)
+    assert response.status_code == 404
+    assert "bildirilen engel yolu kapatıyor" in response.json()["detail"]

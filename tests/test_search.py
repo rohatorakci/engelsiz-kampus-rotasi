@@ -124,9 +124,17 @@ def test_a_star_is_as_good_as_dijkstra_on_campus_and_visits_fewer_nodes(campus):
         slow = dijkstra(campus.graph, start, goal, by_length)
         fast = a_star(campus.graph, start, goal, by_length)
         assert fast.cost == pytest.approx(slow.cost)
-        visited["dijkstra"] += slow.visited
-        visited["a_star"] += fast.visited
+        visited["dijkstra"] += len(slow.visited)
+        visited["a_star"] += len(fast.visited)
     assert visited["a_star"] < visited["dijkstra"]
+
+
+@pytest.mark.parametrize("search", ALGORITHMS)
+def test_visited_nodes_start_and_end_with_the_route(campus, search):
+    route = search(campus.graph, 0, 100, by_length)
+    assert (route.visited[0], route.visited[-1]) == (0, 100)
+    assert len(set(route.visited)) == len(route.visited)
+    assert set(route.nodes) <= set(route.visited)
 
 
 def test_route_edges_connect_its_nodes(campus):
