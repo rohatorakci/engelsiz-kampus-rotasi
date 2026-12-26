@@ -6,7 +6,7 @@ Kampüste iki nokta arasındaki en uygun yaya yolunu, kullanıcının hareket du
 uygulamasıdır. Tekerlekli sandalye, görme engelli ve yürüme güçlüğü profilleri vardır. Merdiven
 ve yol çalışması gibi engeller, kendi yazdığımız A* algoritmasında yol maliyetine katılır.
 
-**Durum:** Proje iskeleti çalışıyor. Harita ve rota hesabı geliştiriliyor.
+**Durum:** Kampüs yol verisi ve rota algoritması hazır. API ve harita geliştiriliyor.
 
 ## Canlı Erişim
 

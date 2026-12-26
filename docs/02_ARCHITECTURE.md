@@ -1,7 +1,8 @@
 # Sistem Mimarisi ve Tasarım
 
-Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla çalışan kısım uygulama iskeleti,
-veritabanı bağlantısı ve `/health` adresidir.
+Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla uygulama iskeleti, veritabanı
+bağlantısı, `/health` adresi, kampüs grafı ve rota algoritması hazırdır. Rota henüz API'ye ve
+haritaya bağlanmadı.
 
 ## Sistem Mimarisi
 
@@ -22,7 +23,10 @@ engelleri ve profili parametre olarak alır.
 
 ### Rota hesabı
 
-Kavşaklar düğüm, aralarındaki yaya yolları kenardır. Bir kenarın maliyeti metre cinsindendir:
+Yol üzerindeki noktalar düğüm, aralarındaki yol parçaları kenardır. Uzun yollar en fazla 20
+metrelik kenarlara bölünür; böylece seçilen nokta ve bildirilen engel yolun doğru yerine düşer.
+Merdiven bölünmez, yoksa cezası birden çok kez sayılırdı. Bir kenarın maliyeti metre
+cinsindendir:
 
 ```text
 maliyet = uzunluk + engel cezaları
@@ -41,10 +45,23 @@ değerler başlangıç varsayımıdır, kullanıcılarla ölçülmemiştir.
 
 **A\* neden doğru sonuç verir?** Sezgisel değer, düğümün varışa kuş uçuşu uzaklığıdır. Cezalar
 en az 0 olduğu için bir kenarın maliyeti iki ucu arasındaki kuş uçuşu uzaklıktan küçük olamaz. Sezgisel değer gerçek maliyeti hiç aşmaz ve A\*, Dijkstra ile aynı
-maliyette yol bulur. Testler bunu rastgele graflarda da doğrulayacaktır.
+maliyette yol bulur. Testler bunu rastgele graflarda Floyd-Warshall ile karşılaştırarak doğrular.
 
 **Karmaşıklık:** İkili yığınla iki algoritmanın da en kötü durumu O((V + E) log V) olur. A\*
-varışa doğru ilerlediği için genellikle daha az düğüm gezer. Fark F7 ekranında ölçülür.
+varışa doğru ilerlediği için genellikle daha az düğüm gezer.
+
+26 Aralık 2026'da Muradiye grafında (1519 düğüm, 1596 kenar) 500 rastgele nokta çifti denendi.
+Tablo, yol bulunan çiftlerde gezilen ortalama düğüm sayısını gösterir:
+
+| Maliyet | Dijkstra | A\* | Azalma |
+| --- | --- | --- | --- |
+| Yalnızca uzunluk | 734 | 246 | %66 |
+| Merdiven geçilemez | 727 | 273 | %62 |
+| Merdiven geçilemez, 60 kenar kapalı | 644 | 488 | %24 |
+
+Yol kapandıkça kuş uçuşu tahmin yanıltıcı olur ve A\*'ın üstünlüğü azalır. Bu büyüklükte bir
+grafta iki algoritma da bir milisaniyenin altında sonuç verir; fark daha büyük haritalarda
+önem kazanır.
 
 ## Veritabanı Şeması (ERD)
 
@@ -112,8 +129,8 @@ rota hesabı veritabanı olmadan da çalışabileceği için uygulama bu durumda
 ### ADR-02: Yol grafı veritabanında değil, repodaki dosyada durur
 
 - **Bağlam:** Kampüs yolları nadiren değişir ve her rota sorgusunda grafın tamamı gerekebilir.
-- **Karar:** Graf bir betikle OpenStreetMap'ten bir kez üretilir, JSON olarak repoya konur ve
-  açılışta belleğe okunur.
+- **Karar:** Graf `python -m src.routing.build` komutuyla OpenStreetMap'ten bir kez üretilir,
+  `src/data/muradiye.json` olarak repoya konur ve açılışta belleğe okunur.
 - **Gerekçe:** Uygulama çalışırken dış servise ihtiyaç duymaz, testler hep aynı veriyi kullanır.
 - **Bedeli:** Yol değişirse dosyanın yeniden üretilmesi ve yeni sürüm çıkılması gerekir.
 
