@@ -1,8 +1,7 @@
 # Sistem Mimarisi ve Tasarım
 
-Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla uygulama iskeleti, veritabanı
-bağlantısı, `/health` adresi, kampüs grafı, rota algoritması ve engel API'si hazırdır. Rota henüz
-API'ye ve haritaya bağlanmadı.
+Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla harita ekranı, profile göre rota ve
+engel bildirme çalışır. Algoritma karşılaştırma ekranı ve canlı sürüm henüz yoktur.
 
 ## Sistem Mimarisi
 
@@ -103,14 +102,15 @@ hâlâ yerindedir. Engelin hangi kenara düştüğü kaydedilmez, konumundan hes
 | Yöntem ve adres | İş | Başarılı | Hata | Durum |
 | --- | --- | --- | --- | --- |
 | `GET /health` | Uygulama ve veritabanı durumu | 200 | | Çalışıyor |
-| `GET /api/campus` | Kampüs adı, merkezi ve sınırları | 200 | | Planlandı |
+| `GET /api/campus` | Kampüs adı, sınırları ve binalar | 200 | | Çalışıyor |
 | `GET /api/obstacles` | Etkin engeller | 200 | | Çalışıyor |
 | `POST /api/obstacles` | Engel bildirme | 201 | 409: 10 m içinde aynı türde engel var, 422: yola 30 m'den uzak veya hatalı veri | Çalışıyor |
 | `DELETE /api/obstacles/{id}` | Engeli giderildi olarak işaretleme | 204 | 401: yanlış anahtar, 404: kayıt yok | Çalışıyor |
-| `POST /api/routes` | Profile göre rota | 200 | 404: uygun yol yok, 422: kampüs dışında | Planlandı |
+| `POST /api/routes` | Profile göre rota | 200 | 404: uygun yol yok (nedeniyle), 422: nokta yola 60 m'den uzak, iki nokta aynı veya hatalı veri | Çalışıyor |
 | `POST /api/routes/compare` | A\* ve Dijkstra karşılaştırması | 200 | `POST /api/routes` ile aynı | Planlandı |
 
-Veritabanına ulaşılamazsa engel adresleri 503 döner. Engel kaldırma, `X-Admin-Key` başlığındaki
+Veritabanına ulaşılamazsa engel adresleri 503 döner. Rota yine hesaplanır, ancak yanıttaki
+`obstacles_available` alanı `false` olur ve ekran bunu kullanıcıya söyler. Engel kaldırma, `X-Admin-Key` başlığındaki
 anahtarı `ADMIN_KEY` ortam değişkeniyle karşılaştırır; değişken boşsa kaldırma kapalıdır.
 
 `/health`, veritabanı kapalıyken de 200 döner ve `database` alanında `error` yazar. Harita ve
@@ -151,7 +151,8 @@ rota hesabı veritabanı olmadan da çalışabileceği için uygulama bu durumda
 ### ADR-04: Arayüz ayrı bir React projesi değil, FastAPI'nin sunduğu sade sayfadır
 
 - **Bağlam:** Tek ekran var ve geliştirme süresi beş gündür.
-- **Karar:** HTML, CSS, JavaScript ve Leaflet kullanılır; derleme adımı yoktur.
+- **Karar:** HTML, CSS, JavaScript ve Leaflet kullanılır; derleme adımı yoktur. Leaflet, unpkg
+  adresinden bütünlük koduyla (SRI) yüklenir.
 - **Gerekçe:** Tek konteyner, tek canlı adres ve daha basit bir CI yeterlidir.
 - **Bedeli:** Ekran sayısı artarsa kod düzeni zorlaşır ve bu karar yeniden değerlendirilir.
 
