@@ -2,9 +2,10 @@
 
 import json
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
-from src.routing.geo import Point, distance_m
+from src.routing.geo import Point, distance_m, segment_distance_m
 
 CAMPUS_FILE = Path(__file__).parent.parent / "data" / "muradiye.json"
 
@@ -40,6 +41,15 @@ class Graph:
         distance, node = min((d, i) for i, d in enumerate(distances))
         return node, distance
 
+    def nearest_edge(self, point: Point) -> tuple[Edge, float]:
+        """Noktaya en yakın yol parçası ve metre cinsinden uzaklığı."""
+        distance, edge_id = min((self._edge_distance(point, e), e.id) for e in self.edges)
+        return self.edges[edge_id], distance
+
+    def _edge_distance(self, point: Point, edge: Edge) -> float:
+        line = [self.nodes[edge.from_node], *edge.via, self.nodes[edge.to_node]]
+        return min(segment_distance_m(point, a, b) for a, b in zip(line, line[1:], strict=False))
+
 
 @dataclass(frozen=True, slots=True)
 class Place:
@@ -54,6 +64,7 @@ class Campus:
     places: tuple[Place, ...]
 
 
+@cache
 def load_campus(path: Path = CAMPUS_FILE) -> Campus:
     data = json.loads(path.read_text(encoding="utf-8"))
     edges = [

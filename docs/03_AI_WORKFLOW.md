@@ -52,3 +52,11 @@ Diğer üyeler kullandıkları aracı buraya ekler.
 - **Düzeltme:** Bütün bina çiftleri karşılaştırıldı. Örnek, en kısa yolun 545 m, merdivensiz
   yolun 1214 m olduğu Yurt Yemekhanesi ile Öğrenci Sosyal Tesisleri olarak değiştirildi.
 - **Ders:** YZ'nin yazdığı örnek senaryoları gerçek veriyle denemeden dokümana almıyoruz.
+
+### 4. Çalışmayan kurulum adımı (26 Aralık 2026)
+
+- **Ne oldu:** Araç, iskelette `.env.example` dosyasını `.env` olarak kopyalamamızı yazdı. Ancak
+  Docker olmadan çalıştırınca uygulama bu dosyayı hiç okumuyordu.
+- **Nasıl fark edildi:** Yönetici anahtarı eklenirken ayarın uygulamaya nasıl ulaştığı izlendi.
+- **Düzeltme:** Çalıştırma komutuna `--env-file .env` eklendi ve gerçek sunucuda denendi.
+- **Ders:** Kurulum adımlarını yazıldığı gibi, baştan sona deniyoruz.

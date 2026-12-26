@@ -25,3 +25,15 @@ def is_inside(point: Point, polygon: list[Point]) -> bool:
         if crosses and lon < (lon_b - lon_a) * (lat - lat_a) / (lat_b - lat_a) + lon_a:
             inside = not inside
     return inside
+
+
+def segment_distance_m(point: Point, a: Point, b: Point) -> float:
+    """Noktanın a-b doğru parçasına uzaklığı. Kampüs ölçeğinde düzlem yaklaşımı yeterlidir."""
+    metres_per_degree = math.radians(EARTH_RADIUS_M)
+    lon_scale = metres_per_degree * math.cos(math.radians(point[0]))
+    ax, ay = (a[1] - point[1]) * lon_scale, (a[0] - point[0]) * metres_per_degree
+    bx, by = (b[1] - point[1]) * lon_scale, (b[0] - point[0]) * metres_per_degree
+    dx, dy = bx - ax, by - ay
+    squared = dx * dx + dy * dy
+    t = 0 if squared == 0 else max(0, min(1, -(ax * dx + ay * dy) / squared))
+    return math.hypot(ax + t * dx, ay + t * dy)

@@ -26,6 +26,8 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    env:
+      ADMIN_KEY: yalniz-ci-icin
     steps:
       - uses: actions/checkout@v5
       - name: Uygulamayı ve PostgreSQL'i başlat
@@ -34,6 +36,17 @@ jobs:
         run: |
           curl --fail --silent http://localhost:8000/health | tee health.json
           grep -q '"database":"ok"' health.json
+      - name: Engel kaydını PostgreSQL ile dene
+        run: |
+          url=http://localhost:8000/api/obstacles
+          body='{"type":"pothole","lat":38.6790464,"lon":27.3082861,"note":"CI denemesi"}'
+          status() { curl --silent --output response.json --write-out '%{http_code}' "$@"; }
+          test "$(status --json "$body" $url)" = 201
+          id=$(jq .id response.json)
+          test "$(status --json "$body" $url)" = 409
+          test "$(status -X DELETE $url/$id)" = 401
+          test "$(status -X DELETE -H "X-Admin-Key: $ADMIN_KEY" $url/$id)" = 204
+          test "$(curl --fail --silent $url)" = '[]'
       - name: Hata olursa günlükleri göster
         if: failure()
         run: docker compose logs

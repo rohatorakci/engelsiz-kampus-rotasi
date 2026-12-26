@@ -15,3 +15,8 @@ def normalize_database_url(url: str) -> str:
 
 def database_url() -> str:
     return normalize_database_url(os.getenv("DATABASE_URL") or DEFAULT_DATABASE_URL)
+
+
+def admin_key() -> str:
+    """Boşsa yönetici işlemleri kapalıdır."""
+    return os.getenv("ADMIN_KEY", "")
