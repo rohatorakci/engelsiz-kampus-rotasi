@@ -1,0 +1,156 @@
+# Sistem Mimarisi ve Tasarım
+
+Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla çalışan kısım uygulama iskeleti,
+veritabanı bağlantısı ve `/health` adresidir.
+
+## Sistem Mimarisi
+
+```mermaid
+flowchart LR
+    Browser["Tarayıcı: HTML, JavaScript, Leaflet"] -->|"JSON"| API["FastAPI"]
+    API --> Router["Rota modülü: A* ve Dijkstra"]
+    API --> Obstacles["Engel modülü"]
+    Router --> Graph[("Kampüs grafı: JSON dosyası")]
+    Obstacles --> DB[("PostgreSQL")]
+    Obstacles -->|"etkin engeller"| Router
+    OSM["OpenStreetMap"] -.->|"bir kez indirilir"| Graph
+    Browser -->|"harita görselleri"| Tiles["OpenStreetMap karo sunucusu"]
+```
+
+Arayüz ve API tek konteynerde çalışır. Rota modülü web ve veritabanı kodunu tanımaz; grafı,
+engelleri ve profili parametre olarak alır.
+
+### Rota hesabı
+
+Kavşaklar düğüm, aralarındaki yaya yolları kenardır. Bir kenarın maliyeti metre cinsindendir:
+
+```text
+maliyet = uzunluk + engel cezaları
+```
+
+Ceza, kullanıcının o engelden kaçmak için fazladan yürümeyi kabul edeceği mesafedir. Aşağıdaki
+değerler başlangıç varsayımıdır, kullanıcılarla ölçülmemiştir.
+
+| Durum | Tekerlekli sandalye | Görme engelli | Yürüme güçlüğü |
+| --- | --- | --- | --- |
+| Merdiven | geçilemez | +30 m | +150 m |
+| Yol çalışması (bildirim) | geçilemez | +200 m | +150 m |
+| Çukur (bildirim) | +80 m | +80 m | +50 m |
+| Bozuk zemin (bildirim) | +100 m | +30 m | +50 m |
+| Kaldırımı kapatan araç (bildirim) | geçilemez | +60 m | +40 m |
+
+**A\* neden doğru sonuç verir?** Sezgisel değer, düğümün varışa kuş uçuşu uzaklığıdır. Cezalar
+en az 0 olduğu için bir kenarın maliyeti iki ucu arasındaki kuş uçuşu uzaklıktan küçük olamaz. Sezgisel değer gerçek maliyeti hiç aşmaz ve A\*, Dijkstra ile aynı
+maliyette yol bulur. Testler bunu rastgele graflarda da doğrulayacaktır.
+
+**Karmaşıklık:** İkili yığınla iki algoritmanın da en kötü durumu O((V + E) log V) olur. A\*
+varışa doğru ilerlediği için genellikle daha az düğüm gezer. Fark F7 ekranında ölçülür.
+
+## Veritabanı Şeması (ERD)
+
+```mermaid
+erDiagram
+    NODES ||--o{ EDGES : "baslangic veya bitis"
+    EDGES ||--o{ OBSTACLES : "en yakin kenar"
+
+    NODES {
+        int id PK
+        float lat
+        float lon
+    }
+    EDGES {
+        int id PK
+        int from_node FK
+        int to_node FK
+        float length_m
+        boolean is_steps
+    }
+    OBSTACLES {
+        int id PK
+        string type
+        float lat
+        float lon
+        string note
+        string status
+        datetime created_at
+        datetime resolved_at
+    }
+```
+
+`OBSTACLES` PostgreSQL tablosudur. `NODES` ve `EDGES` graf dosyasından belleğe okunur (ADR-02).
+Engelin hangi kenara düştüğü kaydedilmez, konumundan hesaplanır. Böylece graf yeniden
+üretildiğinde eski bildirimler bozulmaz.
+
+## API Özeti
+
+| Yöntem ve adres | İş | Başarılı | Hata | Durum |
+| --- | --- | --- | --- | --- |
+| `GET /health` | Uygulama ve veritabanı durumu | 200 | | Çalışıyor |
+| `GET /api/campus` | Kampüs adı, merkezi ve sınırları | 200 | | Planlandı |
+| `GET /api/obstacles` | Etkin engeller | 200 | | Planlandı |
+| `POST /api/obstacles` | Engel bildirme | 201 | 422: kampüs dışında veya hatalı tür | Planlandı |
+| `DELETE /api/obstacles/{id}` | Engeli giderildi olarak işaretleme | 204 | 401: yanlış anahtar, 404: kayıt yok | Planlandı |
+| `POST /api/routes` | Profile göre rota | 200 | 404: uygun yol yok, 422: kampüs dışında | Planlandı |
+| `POST /api/routes/compare` | A\* ve Dijkstra karşılaştırması | 200 | `POST /api/routes` ile aynı | Planlandı |
+
+`/health`, veritabanı kapalıyken de 200 döner ve `database` alanında `error` yazar. Harita ve
+rota hesabı veritabanı olmadan da çalışabileceği için uygulama bu durumda kapalı sayılmaz.
+
+## Mimari Kararlar (ADR)
+
+### ADR-01: En kısa yolu hazır servis yerine kendimiz hesaplıyoruz
+
+- **Bağlam:** OSRM gibi hazır servisler yaya rotası verebilir. Ancak bildirilen engelleri ve
+  bizim profillerimizi bilmezler.
+- **Karar:** Dijkstra ve A\* `src/routing/` altında elle yazılır.
+- **Gerekçe:** Hazır servisin birkaç adayını puanlamak, adaylar arasında olmayan daha uygun yolu
+  kaçırır. Engelleri doğrudan kenar maliyetine katınca graf içindeki en uygun yol bulunur. Ders
+  konusu da algoritma tasarımıdır.
+- **Bedeli:** Yol verisini kendimiz hazırlarız ve sonuç OpenStreetMap verisinin doğruluğuna
+  bağlıdır.
+
+### ADR-02: Yol grafı veritabanında değil, repodaki dosyada durur
+
+- **Bağlam:** Kampüs yolları nadiren değişir ve her rota sorgusunda grafın tamamı gerekebilir.
+- **Karar:** Graf bir betikle OpenStreetMap'ten bir kez üretilir, JSON olarak repoya konur ve
+  açılışta belleğe okunur.
+- **Gerekçe:** Uygulama çalışırken dış servise ihtiyaç duymaz, testler hep aynı veriyi kullanır.
+- **Bedeli:** Yol değişirse dosyanın yeniden üretilmesi ve yeni sürüm çıkılması gerekir.
+
+### ADR-03: Canlıda Neon PostgreSQL, yerelde isteğe bağlı SQLite
+
+- **Bağlam:** Render'ın ücretsiz web servisi uykuya geçince yerel dosyalar silinir, ücretsiz
+  PostgreSQL veritabanı da 30 gün sonra kapanır. Değerlendirme teslimden sonra yapılacaktır.
+- **Karar:** Uygulama Render'da, veritabanı Neon'un ücretsiz planında çalışır. `DATABASE_URL`
+  boşsa SQLite kullanılır.
+- **Gerekçe:** Bildirilen engeller uygulama yeniden başlayınca kaybolmaz. Bilgisayarında Docker
+  olmayan üye de projeyi çalıştırabilir.
+- **Bedeli:** İki veritabanı arasında fark olabilir. Bu yüzden CI, uygulamayı PostgreSQL ile de
+  başlatıp denetler.
+
+### ADR-04: Arayüz ayrı bir React projesi değil, FastAPI'nin sunduğu sade sayfadır
+
+- **Bağlam:** Tek ekran var ve geliştirme süresi beş gündür.
+- **Karar:** HTML, CSS, JavaScript ve Leaflet kullanılır; derleme adımı yoktur.
+- **Gerekçe:** Tek konteyner, tek canlı adres ve daha basit bir CI yeterlidir.
+- **Bedeli:** Ekran sayısı artarsa kod düzeni zorlaşır ve bu karar yeniden değerlendirilir.
+
+### ADR-05: İlk kampüs Muradiye
+
+- **Bağlam:** Muradiye Kampüsü ile Hasan Ferdi Turgutlu Teknoloji Fakültesi arasında seçim
+  yapılacaktı. Rota kalitesi OpenStreetMap'teki yol verisine bağlıdır. 26 Aralık 2026'da iki
+  bölgenin verisi sayıldı:
+
+| Ölçüm | Muradiye | Turgutlu |
+| --- | --- | --- |
+| Yaya yolu (`footway`) | 7,6 km | 0 |
+| Merdiven (`steps`) | 11 | 0 |
+| Kavşak | 219 | 28 |
+| Yol ağı | Tek parça | 4 kopuk parça |
+
+- **Karar:** Muradiye Kampüsü kullanılır.
+- **Gerekçe:** Merdivenli ve merdivensiz seçeneklerin birlikte bulunması, profiller arasındaki
+  farkı gösterebilmek için gereklidir. Turgutlu verisinde ayrı yaya yolu ve merdiven yoktur.
+- **Bedeli:** Muradiye'de de 175 yoldan yalnızca birinde zemin bilgisi vardır, rampa bilgisi hiç
+  yoktur. Bu yüzden bozuk zemin haritadan okunmaz, kullanıcı bildirimiyle eklenir. Arayüz bu
+  bilginin eksik olabileceğini kullanıcıya söyler.

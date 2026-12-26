@@ -1,0 +1,15 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Teslim için üretilen dosyalar
+repo_bundle.txt
+git_history.txt

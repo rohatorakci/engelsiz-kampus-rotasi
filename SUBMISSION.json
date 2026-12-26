@@ -1,0 +1,22 @@
+{
+  "project_name": "Engelsiz Kampüs Rotası - Profile Göre Erişilebilir Yaya Rotası",
+  "live_url": "DOLDURULACAK",
+  "health_endpoint": "DOLDURULACAK",
+  "repo_url": "https://github.com/rohatorakci/engelsiz-kampus-rotasi",
+  "ci_run_url": "DOLDURULACAK",
+  "demo_video_url": "DOLDURULACAK",
+  "demo_timestamps": {
+    "live_product_walkthrough": "DOLDURULACAK",
+    "core_logic_and_error_case": "DOLDURULACAK",
+    "ci_cd_and_ai_workflow": "DOLDURULACAK"
+  },
+  "tech_stack": ["Python", "FastAPI", "PostgreSQL", "JavaScript", "Leaflet", "Docker", "GitHub Actions"],
+  "ai_tools_used": ["Claude Code"],
+  "team_members": [
+    { "name": "Süleyman Rohat Orakçı", "student_id": "242802011", "github_username": "rohatorakci", "role": "Algoritma & Backend" },
+    { "name": "Murat Durmuş Erol", "student_id": "2528002096", "github_username": "Qwnstriker", "role": "Veritabanı & API" },
+    { "name": "Didem Deniz Demiralp", "student_id": "242802044", "github_username": "ddenizdemiralp", "role": "Frontend" },
+    { "name": "Tuncay Per", "student_id": "242802049", "github_username": "tuncayper", "role": "Test, Docker & CI/CD" },
+    { "name": "Burak Arap", "student_id": "242802071", "github_username": "nijelouss", "role": "PRD, Doküman & Demo" }
+  ]
+}
