@@ -1,6 +1,13 @@
 // Ekranın akışı: form, haritadan nokta seçme, rota ve engel bildirimi.
 
-import { findRoute, getCampus, getObstacles, reportObstacle, resolveObstacle } from "./api.js";
+import {
+  compareAlgorithms,
+  findRoute,
+  getCampus,
+  getObstacles,
+  reportObstacle,
+  resolveObstacle,
+} from "./api.js";
 import {
   OBSTACLE_TYPES,
   focusMap,
@@ -10,6 +17,7 @@ import {
   showObstacles,
   showPoint,
   showRoute,
+  showVisited,
 } from "./map.js";
 
 const PICKED = "haritadan";
@@ -18,6 +26,8 @@ const PICK_TEXTS = {
   end: "Haritada varış noktasına dokunun",
   obstacle: "Haritada engelin olduğu yere dokunun",
 };
+
+const ALGORITHMS = { dijkstra: "Dijkstra", a_star: "A*" };
 
 const $ = (id) => document.getElementById(id);
 const points = { start: null, end: null, obstacle: null };
@@ -61,7 +71,10 @@ function setPoint(name, point) {
 
 function clearRoute() {
   showRoute(null);
+  showVisited([]);
   $("result").replaceChildren();
+  $("comparison").hidden = true;
+  $("comparison-result").replaceChildren();
 }
 
 function startPicking(name, button) {
@@ -97,12 +110,18 @@ function pick(point) {
   stopPicking();
 }
 
+const routeQuery = () => ({
+  start: points.start,
+  end: points.end,
+  profile: document.querySelector("[name=profile]:checked").value,
+});
+
 async function updateRoute() {
-  const profile = document.querySelector("[name=profile]:checked").value;
   clearRoute();
-  const route = await findRoute({ start: points.start, end: points.end, profile });
+  const route = await findRoute(routeQuery());
   showRoute(route.points);
   $("result").replaceChildren(...describe(route));
+  $("comparison").hidden = false;
 }
 
 function describe(route) {
@@ -124,6 +143,63 @@ function describe(route) {
     lines.push(paragraph("Bildirilen engeller şu anda okunamıyor, rota onları içermiyor.", "error"));
   }
   return lines;
+}
+
+async function updateComparison() {
+  const { total_nodes: total, results } = await compareAlgorithms(routeQuery());
+  $("comparison-result").replaceChildren(
+    comparisonTable(results),
+    paragraph(comparisonSummary(results, total)),
+    visitedButtons(results),
+  );
+}
+
+function comparisonTable(results) {
+  const table = document.createElement("table");
+  const rows = [
+    ["", ...results.map((result) => ALGORITHMS[result.algorithm])],
+    ["Gezilen nokta", ...results.map((result) => result.visited.length)],
+    ["Süre", ...results.map((result) => `${result.duration_ms.toLocaleString("tr-TR")} ms`)],
+    ["Yol", ...results.map((result) => `${result.length_m} m`)],
+  ];
+  rows.forEach((cells, rowIndex) => {
+    const row = table.insertRow();
+    cells.forEach((text, columnIndex) => {
+      const isHeader = rowIndex === 0 || columnIndex === 0;
+      const cell = document.createElement(text !== "" && isHeader ? "th" : "td");
+      if (cell.tagName === "TH") cell.scope = rowIndex === 0 ? "col" : "row";
+      cell.textContent = text;
+      row.append(cell);
+    });
+  });
+  return table;
+}
+
+function comparisonSummary([dijkstra, aStar], total) {
+  const saved = Math.round((1 - aStar.visited.length / dijkstra.visited.length) * 100);
+  const difference =
+    saved > 0 ? `A*, Dijkstra'dan %${saved} daha az nokta gezdi.` : "İkisi de aynı sayıda nokta gezdi.";
+  return `Haritada toplam ${total} nokta var. ${difference}`;
+}
+
+function visitedButtons(results) {
+  const group = document.createElement("div");
+  group.className = "row";
+  for (const { algorithm, visited } of results) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `${ALGORITHMS[algorithm]} noktaları`;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      const pressed = button.getAttribute("aria-pressed") === "true";
+      for (const other of group.children) other.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-pressed", String(!pressed));
+      showVisited(pressed ? [] : visited);
+      $("map").scrollIntoView({ block: "nearest" });
+    });
+    group.append(button);
+  }
+  return group;
 }
 
 async function refreshObstacles() {
@@ -167,6 +243,12 @@ document.addEventListener("keydown", (event) => {
 $("route-form").addEventListener("submit", (event) => {
   event.preventDefault();
   submit(event.target, updateRoute, $("result"));
+});
+
+$("compare").addEventListener("click", async (event) => {
+  event.target.disabled = true;
+  await updateComparison().catch((error) => showError($("comparison-result"), error));
+  event.target.disabled = false;
 });
 
 $("report-form").addEventListener("submit", (event) => {

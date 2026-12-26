@@ -27,6 +27,7 @@ const post = (path, body) =>
 export const getCampus = () => request("/api/campus");
 export const getObstacles = () => request("/api/obstacles");
 export const findRoute = (query) => post("/api/routes", query);
+export const compareAlgorithms = (query) => post("/api/routes/compare", query);
 export const reportObstacle = (report) => post("/api/obstacles", report);
 export const resolveObstacle = (id, adminKey) =>
   request(`/api/obstacles/${id}`, { method: "DELETE", headers: { "X-Admin-Key": adminKey } });
