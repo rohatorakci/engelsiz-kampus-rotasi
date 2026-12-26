@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import OperationalError
 
-from src import database, obstacles
+from src import database, obstacles, routes
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -26,6 +26,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="Engelsiz Kampüs Rotası", version="0.1.0", lifespan=lifespan)
 app.include_router(obstacles.router)
+app.include_router(routes.router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 

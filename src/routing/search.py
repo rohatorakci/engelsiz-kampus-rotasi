@@ -5,7 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from heapq import heappop, heappush
 
-from src.routing.geo import distance_m
+from src.routing.geo import Point, distance_m
 from src.routing.graph import Edge, Graph
 
 # Bir kenarı geçmenin metre cinsinden maliyeti. Geçilemeyen kenar için math.inf döner.
@@ -86,3 +86,12 @@ def _build_route(
         length_m=sum(edge.length_m for edge in edges),
         visited=visited,
     )
+
+
+def route_points(graph: Graph, route: Route) -> list[Point]:
+    """Rotanın haritada çizilecek noktaları; merdivenlerin kıvrımları da dahildir."""
+    points = [graph.nodes[route.nodes[0]]]
+    for node, edge in zip(route.nodes[1:], route.edges, strict=True):
+        points += edge.via if edge.to_node == node else reversed(edge.via)
+        points.append(graph.nodes[node])
+    return points
