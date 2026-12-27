@@ -1,7 +1,7 @@
 # Sistem Mimarisi ve Tasarım
 
-Bu doküman hedef mimariyi anlatır. 26 Aralık 2026 itibarıyla harita ekranı, profile göre rota ve
-engel bildirme çalışır. Algoritma karşılaştırma ekranı ve canlı sürüm henüz yoktur.
+Uygulama Render'da, veritabanı Neon'da çalışır. `main` dalına birleşen kod canlı siteye
+kendiliğinden kurulur.
 
 ## Sistem Mimarisi
 
@@ -62,6 +62,11 @@ Yol kapandıkça kuş uçuşu tahmin yanıltıcı olur ve A\*'ın üstünlüğü
 grafta iki algoritma da bir milisaniyenin altında sonuç verir; fark daha büyük haritalarda
 önem kazanır.
 
+Fark seçilen yola da bağlıdır. Tekerlekli sandalye profiliyle bütün bina çiftleri denendiğinde A\*
+ortalama %61 daha az düğüm gezdi ve hiçbir çiftte Dijkstra'dan çok gezmedi. Ekrandaki
+**Algoritmaları karşılaştır** düğmesi bunu her rota için gösterir. En belirgin örneklerden biri
+Rektörlük ile CBÜ Manisa Teknokent arasıdır: Dijkstra 1097, A\* 115 düğüm gezer.
+
 ## Veritabanı Şeması (ERD)
 
 ```mermaid
@@ -107,7 +112,7 @@ hâlâ yerindedir. Engelin hangi kenara düştüğü kaydedilmez, konumundan hes
 | `POST /api/obstacles` | Engel bildirme | 201 | 409: 10 m içinde aynı türde engel var, 422: yola 30 m'den uzak veya hatalı veri | Çalışıyor |
 | `DELETE /api/obstacles/{id}` | Engeli giderildi olarak işaretleme | 204 | 401: yanlış anahtar, 404: kayıt yok | Çalışıyor |
 | `POST /api/routes` | Profile göre rota | 200 | 404: uygun yol yok (nedeniyle), 422: nokta yola 60 m'den uzak, iki nokta aynı veya hatalı veri | Çalışıyor |
-| `POST /api/routes/compare` | A\* ve Dijkstra karşılaştırması | 200 | `POST /api/routes` ile aynı | Planlandı |
+| `POST /api/routes/compare` | A\* ve Dijkstra karşılaştırması: gezilen düğümler, 5 ölçümün ortanca süresi | 200 | `POST /api/routes` ile aynı | Çalışıyor |
 
 Veritabanına ulaşılamazsa engel adresleri 503 döner. Rota yine hesaplanır, ancak yanıttaki
 `obstacles_available` alanı `false` olur ve ekran bunu kullanıcıya söyler. Engel kaldırma, `X-Admin-Key` başlığındaki

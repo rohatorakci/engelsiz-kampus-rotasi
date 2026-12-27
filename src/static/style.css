@@ -165,6 +165,31 @@ button.primary:hover {
   font-weight: 600;
 }
 
+table {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #cfd6de;
+  text-align: right;
+}
+
+th[scope="row"] {
+  font-weight: 400;
+  text-align: left;
+}
+
+button[aria-pressed="true"] {
+  border-color: #c2410c;
+  background: #fff1e8;
+  font-weight: 600;
+}
+
 summary {
   min-height: 2.75rem;
   padding: 0.5rem 0;

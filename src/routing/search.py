@@ -18,8 +18,8 @@ class Route:
     edges: tuple[Edge, ...]
     cost: float
     length_m: float
-    # Algoritmanın kesinleştirdiği düğüm sayısı; iki algoritmayı karşılaştırmak için tutulur.
-    visited: int
+    # Algoritmanın sırayla kesinleştirdiği düğümler; iki algoritmayı karşılaştırmak için tutulur.
+    visited: tuple[int, ...]
 
 
 def dijkstra(graph: Graph, start: int, goal: int, cost: CostFunction) -> Route | None:
@@ -46,15 +46,16 @@ def _search(
 ) -> Route | None:
     best = {start: 0.0}
     arrived_by: dict[int, Edge] = {}
-    settled: set[int] = set()
+    # Sözlük, düğümlerin kesinleşme sırasını da korur.
+    settled: dict[int, None] = {}
     queue = [(estimate(start), start)]
     while queue:
         _, node = heappop(queue)
         if node in settled:
             continue  # Daha ucuz bir yolla zaten kesinleşti.
-        settled.add(node)
+        settled[node] = None
         if node == goal:
-            return _build_route(start, goal, best[goal], arrived_by, len(settled))
+            return _build_route(start, goal, best[goal], arrived_by, tuple(settled))
         for edge in graph.neighbours[node]:
             neighbour = edge.other_end(node)
             if neighbour in settled:
@@ -72,7 +73,7 @@ def _search(
 
 
 def _build_route(
-    start: int, goal: int, cost: float, arrived_by: dict[int, Edge], visited: int
+    start: int, goal: int, cost: float, arrived_by: dict[int, Edge], visited: tuple[int, ...]
 ) -> Route:
     nodes, edges = [goal], []
     while nodes[-1] != start:

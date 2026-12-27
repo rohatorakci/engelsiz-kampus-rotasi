@@ -12,6 +12,10 @@ export const OBSTACLE_TYPES = {
 const map = L.map("map");
 const routeLayer = L.layerGroup().addTo(map);
 const obstacleLayer = L.layerGroup().addTo(map);
+const visitedLayer = L.layerGroup().addTo(map);
+// Gezilen noktalar rota çizgisinin altında kalır. Yüzlerce nokta olduğu için canvas'a çizilir.
+map.createPane("visited").style.zIndex = 350;
+const visitedRenderer = L.canvas({ pane: "visited" });
 const pointMarkers = {};
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -49,6 +53,21 @@ export function showRoute(points) {
   L.polyline(points, { color: "#fff", weight: 10 }).addTo(routeLayer);
   const line = L.polyline(points, { color: "#0a4fa8", weight: 6 }).addTo(routeLayer);
   map.fitBounds(line.getBounds(), { padding: [40, 40] });
+}
+
+export function showVisited(points) {
+  visitedLayer.clearLayers();
+  for (const point of points) {
+    L.circleMarker(point, {
+      renderer: visitedRenderer,
+      pane: "visited",
+      interactive: false,
+      radius: 4,
+      stroke: false,
+      fillColor: "#c2410c",
+      fillOpacity: 0.75,
+    }).addTo(visitedLayer);
+  }
 }
 
 export function showObstacles(obstacles, onResolve) {

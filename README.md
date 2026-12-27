@@ -6,13 +6,13 @@ Kampüste iki nokta arasındaki en uygun yaya yolunu, kullanıcının hareket du
 uygulamasıdır. Tekerlekli sandalye, görme engelli ve yürüme güçlüğü profilleri vardır. Merdiven
 ve yol çalışması gibi engeller, kendi yazdığımız A* algoritmasında yol maliyetine katılır.
 
-**Durum:** Harita ekranı, profile göre rota ve engel bildirme çalışıyor. Algoritma karşılaştırma
-ekranı ve canlı sürüm sırada.
+**Neler yapılabilir?** Profile göre rota bulma, haritadan engel bildirme, giderilen engeli yönetici
+anahtarıyla kaldırma ve A* ile Dijkstra'nın gezdiği noktaları karşılaştırma.
 
 ## Canlı Erişim
 
-- **Canlı Uygulama:** eklenecek
-- **Health Check:** eklenecek
+- **Canlı Uygulama:** https://engelsiz-kampus-rotasi.onrender.com
+- **Health Check:** https://engelsiz-kampus-rotasi.onrender.com/health
 
 Ücretsiz sunucu uyku modundaysa ilk açılış yaklaşık bir dakika sürebilir.
 
