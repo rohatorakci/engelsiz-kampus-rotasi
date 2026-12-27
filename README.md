@@ -1,5 +1,7 @@
 # Engelsiz Kampüs Rotası
 
+[![CI](https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/workflows/ci.yml/badge.svg)](https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/workflows/ci.yml)
+
 ## Proje Özeti
 
 Kampüste iki nokta arasındaki en uygun yaya yolunu, kullanıcının hareket durumuna göre bulan web
