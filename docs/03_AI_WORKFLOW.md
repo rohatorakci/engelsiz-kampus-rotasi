@@ -8,6 +8,7 @@ veya sonuç yazılmaz.
 | Araç | Kullanan | Ne için |
 | --- | --- | --- |
 | Claude Code | Süleyman Rohat Orakçı | Ödev analizi, konu seçimi, proje iskeleti ve ilk dokümanlar |
+| Antigravity (Gemini) | Murat Durmuş Erol | Görev takibi, PR inceleme, profil ceza modülü ve birim testleri |
 
 Diğer üyeler kullandıkları aracı buraya ekler.
 
@@ -22,6 +23,16 @@ Diğer üyeler kullandıkları aracı buraya ekler.
   Muradiye seçildi (ADR-05).
 - **Ek kazanç:** Aynı sayım zemin bilgisinin neredeyse hiç girilmediğini gösterdi. Zemin
   katsayısına dayanan ilk maliyet formülü kod yazılmadan düzeltildi.
+
+### 2. Görev, PR ve güncel kod durumunu birlikte kontrol ettirmek (26 Aralık 2026)
+
+- **Prompt:** "bu projede bana düşen görevler ve istekler neler"
+- **Sonuç:** Antigravity (Gemini) yalnızca repodaki dokümanlara bakmakla kalmayıp açık GitHub
+  issue ve PR'larını da taradı. Önce PR #6, sonra PR #7'nin birleştirilmesi gerektiğini ve
+  Issue #1'de istenen `src/routing/__init__.py` dosyasının PR #6 ile zaten eklendiğini fark
+  ederek gereksiz değişiklik yapmadan `src/routing/profiles.py` ile 15 ceza değerinin tamamını
+  kapsayan 24 birim testi (`tests/test_profiles.py`) yazdı; `ruff`, `pytest` ve CI ilk denemede
+  yeşil geçti.
 
 ## YZ Hataları ve İnsan Müdahalesi
 
