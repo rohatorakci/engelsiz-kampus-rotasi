@@ -9,12 +9,15 @@
 - **Konteyner denetimi:** CI, uygulamayı Docker Compose ile PostgreSQL'e bağlı başlatır ve
   `/health` yanıtında veritabanının çalıştığını doğrular.
 
-Rota algoritması için yazılacak testler:
+Rota algoritması testleri (`tests/test_search.py`):
 
-1. A* ve Dijkstra rastgele graflarda aynı maliyeti bulur.
-2. Tekerlekli sandalye rotası, daha uzun olsa bile merdivenden geçmez.
-3. Yeni bir engel bildirilince rota değişir.
-4. Uygun yol yoksa rota yerine açık bir hata döner.
+1. Rastgele graflarda A* ve Dijkstra sonuçları Floyd-Warshall ile karşılaştırılır.
+2. Merdiven geçilemezse uzun yol seçilir. Ceza uygulanırsa rota ancak ceza dolanmanın
+   ek maliyetini aştığında değişir.
+3. Yol yoksa `None`, başlangıç ve hedef aynıysa boş rota beklenir. Kenar uzunluğundan
+   düşük maliyetler reddedilir.
+4. Kampüs grafında A* aynı maliyete daha az düğüm gezerek ulaşır. Testler ayrıca
+   rota kenarlarının ardışık düğümleri bağladığını doğrular.
 
 ## Çalıştırma Komutları
 
@@ -27,20 +30,22 @@ pytest
 
 ## Test Sonuçları
 
-26 Aralık 2026, yerel çalıştırma (Windows 11, Python 3.13):
+27 Aralık 2026, yerel çalıştırma (Windows, Python 3.12.16):
 
 | Denetim | Sonuç |
 | --- | --- |
-| `pytest` | 7 testin 7'si geçti |
+| `pytest` | 112 testin tamamı geçti, 1 uyarı |
 | `ruff check` | Hata yok |
-| GitHub Actions | Henüz çalışmadı, repo açılınca eklenecek |
+| `ruff format --check` | 32 dosyanın biçimi uygun |
+| GitHub Actions | [İlk başarılı koşu](https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/runs/51955925303) |
 
-Yazılan testler ayarları, `/health` adresini (veritabanı açıkken ve kapalıyken) ve ana sayfayı
-kapsar. Rota algoritması henüz yazılmadığı için testi de yoktur.
+Toplama `SUBMISSION.json` içindeki zorunlu alanları, ekip bilgilerini ve adresleri
+denetleyen 7 test dahildir. Uyarı, Starlette test istemcisinin `httpx` desteğini
+gelecekte kaldıracak olmasından kaynaklanır.
 
 ## Bilinen Kısıtlar
 
 - Birim ve entegrasyon testleri SQLite kullanır. PostgreSQL yalnızca CI'daki konteyner
   denetiminde sınanır.
-- Docker kurulumu yerelde denenmedi, ilk kez CI'da çalışacak.
+- Docker Compose kurulumu CI'da başarıyla denendi. Bu yerel çalıştırmada Docker sınanmadı.
 - Arayüz için otomatik test yoktur, elle kontrol edilir.
