@@ -8,6 +8,7 @@ veya sonuç yazılmaz.
 | Araç | Kullanan | Ne için |
 | --- | --- | --- |
 | Claude Code | Süleyman Rohat Orakçı | Ödev analizi, konu seçimi, proje iskeleti ve ilk dokümanlar |
+| OpenAI Codex | Tuncay Per | Teslim dosyası testleri, test raporu ve CI rozeti |
 
 Diğer üyeler kullandıkları aracı buraya ekler.
 
@@ -22,6 +23,19 @@ Diğer üyeler kullandıkları aracı buraya ekler.
   Muradiye seçildi (ADR-05).
 - **Ek kazanç:** Aynı sayım zemin bilgisinin neredeyse hiç girilmediğini gösterdi. Zemin
   katsayısına dayanan ilk maliyet formülü kod yazılmadan düzeltildi.
+
+### 2. Teslim dosyasını otomatik denetlemek (Tuncay Per, 27 Aralık 2026)
+
+- **İstek özeti:** GitHub'da bana verilen görevleri bulup tamamlamasını Codex'ten istedim.
+  [3 numaralı görev](https://github.com/rohatorakci/engelsiz-kampus-rotasi/issues/3),
+  `SUBMISSION.json` için hangi kontrollerin yapılacağını belirtiyordu.
+- **Uygulama:** Codex, `tests/test_submission.py` dosyasına yedi test ekledi. İki test
+  zorunlu alanları ve beş ekip üyesinin bilgilerini kontrol ediyor. Diğer beş test,
+  her adres alanını ayrı ayrı denetliyor. Böylece `localhost` veya `127.0.0.1` içeren
+  bir adres testi geçemezken henüz hazır olmayan demo bağlantısı için kullanılan
+  `DOLDURULACAK` değeri kabul ediliyor.
+- **Sonuç:** Ruff kontrolleri ve 112 testin tamamı geçti. [PR #12'nin CI koşusunda](https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/runs/52167463982)
+  Docker denetimi de başarılı oldu.
 
 ## YZ Hataları ve İnsan Müdahalesi
 
