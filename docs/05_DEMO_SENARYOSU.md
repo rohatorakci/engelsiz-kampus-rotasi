@@ -1,6 +1,6 @@
 # Demo Videosu Senaryosu
 
-Toplam süre: **4 dakika**. Canlı adres: https://engelsiz-kampus-rotasi.onrender.com
+Toplam süre: **4 dakika 15 saniye**. Canlı adres: https://engelsiz-kampus-rotasi.onrender.com
 
 ## Kayıttan önce
 
@@ -8,6 +8,8 @@ Toplam süre: **4 dakika**. Canlı adres: https://engelsiz-kampus-rotasi.onrende
 - Haritada eski bir engel bildirimi kalmadığını kontrol edin.
 - Sol panel küçük ekranda (1366×768) sığmaz; sonucu göstermek için sayfayı kaydırın.
 - Ayrı sekmelerde GitHub Actions koşusunu ve proje klasörlerini hazır tutun.
+- YZ aracını (Claude Code) bu projenin açık olduğu bir konuşmayla hazır tutun. Ekranda şifre,
+  veritabanı adresi, yönetici anahtarı veya başka konuşmalar görünmesin.
 - Sahne 3 ve 4'te bildirilen engeller canlı veritabanında kalır. Kayıttan sonra (ve yeniden çekim
   öncesinde) yönetici anahtarıyla kaldırılmalıdır: haritada engele dokunun, anahtarı girin,
   **Haritadan kaldır** deyin. Anahtarı ekranda göstermeyin.
@@ -34,7 +36,9 @@ Toplam süre: **4 dakika**. Canlı adres: https://engelsiz-kampus-rotasi.onrende
 | **6. CI/CD** | | |
 | 3:25–3:40 | GitHub Actions'ta yeşil koşu | "Her değişiklikte testler otomatik çalışıyor. Ana dala birleşen kod canlı siteye kendiliğinden kuruluyor." |
 | **7. Proje yapısı ve YZ** | | |
-| 3:40–4:00 | `src/`, `tests/`, `docs/` klasörleri ve `docs/03_AI_WORKFLOW.md` | "Kod, testler ve dokümanlar ayrı klasörlerde. Yapay zeka aracı olarak Claude Code kullandık; hatalarını da bu günlüğe yazdık." |
+| 3:40–3:50 | `src/`, `tests/`, `docs/` klasörleri | "Kod, testler ve dokümanlar ayrı klasörlerde." |
+| 3:50–4:05 | Claude Code penceresi: projeyle ilgili bir istek ve aracın yaptığı değişiklik | "Projeyi yapay zeka araçlarıyla geliştirdik: Claude Code, OpenAI Codex ve Antigravity. Burada Claude Code ile çalışırken görüyorsunuz." |
+| 4:05–4:15 | `docs/03_AI_WORKFLOW.md` | "Araçların yaptığı hataları ve nasıl düzelttiğimizi de bu günlüğe yazdık." |
 
 ## `SUBMISSION.json` zaman damgaları
 
