@@ -11,6 +11,7 @@ veya sonuç yazılmaz.
 | Antigravity (Gemini), Claude | Murat Durmuş Erol | Profil ceza modülü, birim testleri, PR inceleme ve kod kontrolü |
 | OpenAI Codex | Tuncay Per | Teslim dosyası testleri, test raporu ve CI rozeti |
 | Claude Code | Burak Arap | Demo videosu senaryosu ve senaryodaki rotaların denenmesi |
+| Claude | Didem Deniz Demiralp | Yardım sayfası ve testleri |
 
 Diğer üyeler kullandıkları aracı buraya ekler.
 
@@ -101,3 +102,16 @@ Diğer üyeler kullandıkları aracı buraya ekler.
   ortasına yol çalışması bildirilince yol 1214 m'den yalnızca 1252 m'ye çıkıyor, başlangıcın
   hemen yanına bildirilince 1641 m oluyor.
 - **Ders:** Demoda göstereceğimiz adımları kayıttan önce deniyoruz.
+
+## Didem Deniz Demiralp'in Deneyimi
+
+### Eksik istek yüzünden yanlış projeye bakma (28 Aralık 2026)
+
+- **Prompt:** İlk mesajımda yalnızca projemin Git'te olduğunu ve ona bakmasını yazdım, hangi repo
+  olduğunu belirtmedim.
+- **Ne oldu:** Claude başka bir ders projemin reposunu inceledi ve onun için öneriler hazırladı.
+- **Nasıl fark edildi:** Yanıtta bu projeyle ilgisi olmayan ekranlar anlatılıyordu.
+- **Düzeltme:** [2 numaralı görevin](https://github.com/rohatorakci/engelsiz-kampus-rotasi/issues/2)
+  bağlantısını gönderdim. Claude görevi, `AGENTS.md` ve PRD'yi okuyup yardım sayfasını yazdı.
+  Profil açıklamalarını `src/routing/profiles.py` dosyasındaki ceza değerlerine göre hazırladı.
+- **Ders:** İlk mesajda repo veya görev bağlantısını veriyoruz.
