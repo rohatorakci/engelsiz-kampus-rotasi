@@ -8,6 +8,7 @@ veya sonuç yazılmaz.
 | Araç | Kullanan | Ne için |
 | --- | --- | --- |
 | Claude Code | Süleyman Rohat Orakçı | Ödev analizi, konu seçimi, proje iskeleti ve ilk dokümanlar |
+| Claude Code | Burak Arap | Demo videosu senaryosu ve senaryodaki rotaların denenmesi |
 
 Diğer üyeler kullandıkları aracı buraya ekler.
 
@@ -60,3 +61,16 @@ Diğer üyeler kullandıkları aracı buraya ekler.
 - **Nasıl fark edildi:** Yönetici anahtarı eklenirken ayarın uygulamaya nasıl ulaştığı izlendi.
 - **Düzeltme:** Çalıştırma komutuna `--env-file .env` eklendi ve gerçek sunucuda denendi.
 - **Ders:** Kurulum adımlarını yazıldığı gibi, baştan sona deniyoruz.
+
+## Burak Arap'ın Deneyimi
+
+### Demodaki engelin yerini önceden denemek (28 Aralık 2026)
+
+- **Prompt:** Ekip mesajındaki görev listesini yapıştırıp "gerekenleri yapıp doğru repoya pushları
+  yolla" dedim.
+- **Sonuç:** Claude Code senaryoyu yazmadan önce rota sayılarını canlı sitenin API'sinden
+  kontrol etti, engel sahnelerini de canlı veriyi kirletmemek için yerel kopyada denedi.
+- **Ne fark edildi:** Engelin yeri sonucu çok değiştiriyor. Tekerlekli sandalye rotasının
+  ortasına yol çalışması bildirilince yol 1214 m'den yalnızca 1252 m'ye çıkıyor, başlangıcın
+  hemen yanına bildirilince 1641 m oluyor.
+- **Ders:** Demoda göstereceğimiz adımları kayıttan önce deniyoruz.
