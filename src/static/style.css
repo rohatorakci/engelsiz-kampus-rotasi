@@ -42,6 +42,20 @@ h2 {
   font-size: 0.9rem;
 }
 
+/* Yardım sayfası */
+
+.help h2 {
+  margin-top: 2rem;
+}
+
+.help li {
+  margin-bottom: 0.5rem;
+}
+
+a {
+  color: var(--accent);
+}
+
 /* Harita ekranı */
 
 .app {
