@@ -15,6 +15,7 @@ anahtarıyla kaldırma ve A* ile Dijkstra'nın gezdiği noktaları karşılaşt�
 
 - **Canlı Uygulama:** https://engelsiz-kampus-rotasi.onrender.com
 - **Health Check:** https://engelsiz-kampus-rotasi.onrender.com/health
+- **Demo Videosu:** https://youtu.be/ddK0NLmcMJM
 
 Ücretsiz sunucu uyku modundaysa ilk açılış yaklaşık bir dakika sürebilir.
 
