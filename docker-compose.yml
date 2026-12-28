@@ -17,7 +17,9 @@ services:
   app:
     build: .
     environment:
-      DATABASE_URL: postgresql://app:local-only@db:5432/rota
+      # Şifre adresin içinde değil PGPASSWORD ile verilir; libpq onu kendiliğinden okur.
+      DATABASE_URL: postgresql://app@db:5432/rota
+      PGPASSWORD: local-only
       ADMIN_KEY: ${ADMIN_KEY:-}
     ports:
       - "8000:8000"
