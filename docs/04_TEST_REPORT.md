@@ -30,13 +30,13 @@ pytest
 
 ## Test Sonuçları
 
-27 Aralık 2026, yerel çalıştırma (Windows, Python 3.12.16):
+28 Aralık 2026, beş üyenin işi birleştikten sonra yerel çalıştırma (Windows 11, Python 3.13):
 
 | Denetim | Sonuç |
 | --- | --- |
-| `pytest` | 112 testin tamamı geçti, 1 uyarı |
+| `pytest` | 116 testin tamamı geçti, 1 uyarı |
 | `ruff check` | Hata yok |
-| `ruff format --check` | 32 dosyanın biçimi uygun |
+| `ruff format --check` | 34 dosyanın biçimi uygun |
 | GitHub Actions | [İlk başarılı koşu](https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/runs/51955925303) |
 
 Toplama `SUBMISSION.json` içindeki zorunlu alanları, ekip bilgilerini ve adresleri

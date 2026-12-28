@@ -11,12 +11,12 @@
     "ci_cd_and_ai_workflow": "DOLDURULACAK"
   },
   "tech_stack": ["Python", "FastAPI", "PostgreSQL", "JavaScript", "Leaflet", "Docker", "GitHub Actions"],
-  "ai_tools_used": ["Claude Code"],
+  "ai_tools_used": ["Claude Code", "OpenAI Codex", "Antigravity"],
   "team_members": [
-    { "name": "Süleyman Rohat Orakçı", "student_id": "242802011", "github_username": "rohatorakci", "role": "Algoritma & Backend" },
-    { "name": "Murat Durmuş Erol", "student_id": "2528002096", "github_username": "Qwnstriker", "role": "Veritabanı & API" },
-    { "name": "Didem Deniz Demiralp", "student_id": "242802044", "github_username": "ddenizdemiralp", "role": "Frontend" },
-    { "name": "Tuncay Per", "student_id": "242802049", "github_username": "tuncayper", "role": "Test, Docker & CI/CD" },
-    { "name": "Burak Arap", "student_id": "242802071", "github_username": "nijelouss", "role": "PRD, Doküman & Demo" }
+    { "name": "Süleyman Rohat Orakçı", "student_id": "242802011", "github_username": "rohatorakci", "role": "Algoritma, Backend, Harita Ekranı & Canlıya Alma" },
+    { "name": "Murat Durmuş Erol", "student_id": "2528002096", "github_username": "Qwnstriker", "role": "Profil Kuralları & Kod İnceleme" },
+    { "name": "Didem Deniz Demiralp", "student_id": "242802044", "github_username": "ddenizdemiralp", "role": "Yardım Sayfası & Testleri" },
+    { "name": "Tuncay Per", "student_id": "242802049", "github_username": "tuncayper", "role": "Test Raporu & Teslim Dosyası Testleri" },
+    { "name": "Burak Arap", "student_id": "242802071", "github_username": "nijelouss", "role": "Demo Senaryosu" }
   ]
 }
