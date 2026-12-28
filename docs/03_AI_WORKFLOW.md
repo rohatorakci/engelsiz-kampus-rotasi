@@ -8,6 +8,7 @@ veya sonuç yazılmaz.
 | Araç | Kullanan | Ne için |
 | --- | --- | --- |
 | Claude Code | Süleyman Rohat Orakçı | Ödev analizi, konu seçimi, proje iskeleti ve ilk dokümanlar |
+| Antigravity (Gemini), Claude | Murat Durmuş Erol | Profil ceza modülü, birim testleri, PR inceleme ve kod kontrolü |
 | OpenAI Codex | Tuncay Per | Teslim dosyası testleri, test raporu ve CI rozeti |
 
 Diğer üyeler kullandıkları aracı buraya ekler.
@@ -24,7 +25,19 @@ Diğer üyeler kullandıkları aracı buraya ekler.
 - **Ek kazanç:** Aynı sayım zemin bilgisinin neredeyse hiç girilmediğini gösterdi. Zemin
   katsayısına dayanan ilk maliyet formülü kod yazılmadan düzeltildi.
 
-### 2. Teslim dosyasını otomatik denetlemek (Tuncay Per, 27 Aralık 2026)
+### 2. Mimari dokümanı ve kural dosyasını birlikte bağlam vermek (26 Aralık 2026)
+
+- **Prompt:** `AGENTS.md` ve `docs/02_ARCHITECTURE.md` dosyalarını referans göstererek
+  `src/routing/profiles.py` içinde `penalty(profile, kind)` fonksiyonunu ve
+  `tests/test_profiles.py` testlerini yazmasını istemek.
+- **Sonuç:** Ceza tablosundaki 15 değerin tamamı, geçilemez durumlar için `math.inf` ve
+  bilinmeyen girdiler için `ValueError` kontrolü mimariye birebir uygun üretildi.
+  `src/routing/` altında dış bağımlılık (web veya veritabanı) kullanılmadı; 24 birim testi,
+  `ruff` ve CI ilk seferde geçti.
+- **Ek kazanç:** Kod yazmadan önce `main` dalındaki güncel PR'lar (#6 ve #7) kontrol edildiği
+  için zaten eklenmiş olan `src/routing/__init__.py` dosyasında gereksiz çakışma yaşanmadı.
+
+### 3. Teslim dosyasını otomatik denetlemek (Tuncay Per, 27 Aralık 2026)
 
 - **İstek özeti:** GitHub'da bana verilen görevleri bulup tamamlamasını Codex'ten istedim.
   [3 numaralı görev](https://github.com/rohatorakci/engelsiz-kampus-rotasi/issues/3),
