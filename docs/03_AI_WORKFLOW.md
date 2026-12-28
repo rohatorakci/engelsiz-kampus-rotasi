@@ -8,6 +8,7 @@ veya sonuç yazılmaz.
 | Araç | Kullanan | Ne için |
 | --- | --- | --- |
 | Claude Code | Süleyman Rohat Orakçı | Ödev analizi, konu seçimi, proje iskeleti ve ilk dokümanlar |
+| Claude | Didem Deniz Demiralp | Yardım sayfası ve testleri |
 
 Diğer üyeler kullandıkları aracı buraya ekler.
 
@@ -60,3 +61,16 @@ Diğer üyeler kullandıkları aracı buraya ekler.
 - **Nasıl fark edildi:** Yönetici anahtarı eklenirken ayarın uygulamaya nasıl ulaştığı izlendi.
 - **Düzeltme:** Çalıştırma komutuna `--env-file .env` eklendi ve gerçek sunucuda denendi.
 - **Ders:** Kurulum adımlarını yazıldığı gibi, baştan sona deniyoruz.
+
+## Didem Deniz Demiralp'in Deneyimi
+
+### Eksik istek yüzünden yanlış projeye bakma (28 Aralık 2026)
+
+- **Prompt:** İlk mesajımda yalnızca projemin Git'te olduğunu ve ona bakmasını yazdım, hangi repo
+  olduğunu belirtmedim.
+- **Ne oldu:** Claude başka bir ders projemin reposunu inceledi ve onun için öneriler hazırladı.
+- **Nasıl fark edildi:** Yanıtta bu projeyle ilgisi olmayan ekranlar anlatılıyordu.
+- **Düzeltme:** [2 numaralı görevin](https://github.com/rohatorakci/engelsiz-kampus-rotasi/issues/2)
+  bağlantısını gönderdim. Claude görevi, `AGENTS.md` ve PRD'yi okuyup yardım sayfasını yazdı.
+  Profil açıklamalarını `src/routing/profiles.py` dosyasındaki ceza değerlerine göre hazırladı.
+- **Ders:** İlk mesajda repo veya görev bağlantısını veriyoruz.
