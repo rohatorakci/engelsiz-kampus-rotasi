@@ -1,6 +1,6 @@
 # Demo Videosu Senaryosu
 
-Toplam süre: **4 dakika 15 saniye**. Canlı adres: https://engelsiz-kampus-rotasi.onrender.com
+Planlanan süre: **4 dakika 15 saniye**. Çekilen video: [3 dakika 27 saniye](https://youtu.be/ddK0NLmcMJM). Canlı adres: https://engelsiz-kampus-rotasi.onrender.com
 
 ## Kayıttan önce
 
@@ -42,10 +42,27 @@ Toplam süre: **4 dakika 15 saniye**. Canlı adres: https://engelsiz-kampus-rota
 
 ## `SUBMISSION.json` zaman damgaları
 
-| Alan | Sahne | Senaryodaki zaman |
+| Alan | Sahne | Videodaki zaman |
 | --- | --- | --- |
-| `live_product_walkthrough` | 1. Açılış | 0:00 |
-| `core_logic_and_error_case` | 2–4. Rota, engel bildirme, yol yok uyarısı | 0:20 |
-| `ci_cd_and_ai_workflow` | 6–7. CI/CD ve YZ kullanımı | 3:25 |
+| `live_product_walkthrough` | 1. Açılış | 00:00 |
+| `core_logic_and_error_case` | 2–4. Rota, engel bildirme, yol yok uyarısı | 00:24 |
+| `ci_cd_and_ai_workflow` | 6–7. CI/CD ve YZ kullanımı | 02:15 |
 
-Video çekildikten sonra zamanlar gerçek kayda göre güncellenir.
+## Çekilen videonun akışı
+
+Çekimde bekleme süreleri kısaldı; problem anlatımı, yardım sayfası, `/health`, mimari doküman ve
+kapanış sahneleri eklendi.
+
+| Zaman | Sahne |
+| --- | --- |
+| 00:00 | Canlı adres ve çözülen problem |
+| 00:24 | En kısa yol ve tekerlekli sandalye rotası |
+| 00:45 | Engel bildirme ve rotanın değişmesi |
+| 01:02 | Uygun yol yoksa çıkan uyarı |
+| 01:19 | Yardım sayfası |
+| 01:29 | A* ve Dijkstra karşılaştırması |
+| 02:06 | `/health` adresi |
+| 02:15 | GitHub Actions'ta yeşil koşu ve iki iş |
+| 02:38 | Klasörler ve mimari doküman |
+| 02:56 | Claude Code penceresi ve YZ günlüğü |
+| 03:18 | Kapanış |

@@ -3,12 +3,12 @@
   "live_url": "https://engelsiz-kampus-rotasi.onrender.com",
   "health_endpoint": "https://engelsiz-kampus-rotasi.onrender.com/health",
   "repo_url": "https://github.com/rohatorakci/engelsiz-kampus-rotasi",
-  "ci_run_url": "https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/runs/51965712403",
-  "demo_video_url": "DOLDURULACAK",
+  "ci_run_url": "https://github.com/rohatorakci/engelsiz-kampus-rotasi/actions/runs/52371175438",
+  "demo_video_url": "https://youtu.be/ddK0NLmcMJM",
   "demo_timestamps": {
-    "live_product_walkthrough": "DOLDURULACAK",
-    "core_logic_and_error_case": "DOLDURULACAK",
-    "ci_cd_and_ai_workflow": "DOLDURULACAK"
+    "live_product_walkthrough": "00:00",
+    "core_logic_and_error_case": "00:24",
+    "ci_cd_and_ai_workflow": "02:15"
   },
   "tech_stack": ["Python", "FastAPI", "PostgreSQL", "JavaScript", "Leaflet", "Docker", "GitHub Actions"],
   "ai_tools_used": ["Claude Code", "OpenAI Codex", "Antigravity"],
