@@ -1,4 +1,4 @@
-# Demo Videosu Senaryosu (ilk taslak)
+# Demo Videosu Senaryosu
 
 Toplam süre: **4 dakika**. Canlı adres: https://engelsiz-kampus-rotasi.onrender.com
 
@@ -6,6 +6,7 @@ Toplam süre: **4 dakika**. Canlı adres: https://engelsiz-kampus-rotasi.onrende
 
 - Siteyi kayıttan birkaç dakika önce açın. Ücretsiz sunucu uykudaysa ilk açılış yaklaşık bir dakika sürer.
 - Haritada eski bir engel bildirimi kalmadığını kontrol edin.
+- Sol panel küçük ekranda (1366×768) sığmaz; sonucu göstermek için sayfayı kaydırın.
 - Ayrı sekmelerde GitHub Actions koşusunu ve proje klasörlerini hazır tutun.
 - Sahne 3 ve 4'te bildirilen engeller canlı veritabanında kalır. Kayıttan sonra (ve yeniden çekim
   öncesinde) yönetici anahtarıyla kaldırılmalıdır: haritada engele dokunun, anahtarı girin,
@@ -25,10 +26,10 @@ Toplam süre: **4 dakika**. Canlı adres: https://engelsiz-kampus-rotasi.onrende
 | 1:30–1:50 | **Bildir**; rota kendiliğinden yenilenir (1641 m) | "Rota hemen yeniden hesaplandı. Artık çalışmanın etrafından dolaşıyor: 1641 metre." |
 | **4. Uygun yol yoksa** | | |
 | 1:50–2:10 | Nereden: E Blok, Nereye: Kütüphane, **Rota bul** | "Şimdi E Blok'tan Kütüphane'ye gidelim. Tekerlekli sandalye rotası hazır." |
-| 2:10–2:35 | E Blok'tan çıkan yolun hemen başına **Yol çalışması** bildirin; uyarı görünür | "E Blok'un önündeki yol kapanınca uygulama uydurma bir rota çizmiyor, 'bildirilen engel yolu kapatıyor' diyor." |
+| 2:10–2:35 | **Yerini haritadan seç**, haritayı **−** ile bir kez uzaklaştırın (yoksa yolun başı üstteki kutunun altında kalır), A işaretinden çıkan ilk yol parçasına dokunun, **Bildir**; uyarı görünür | "E Blok'un önündeki yol kapanınca uygulama uydurma bir rota çizmiyor, 'bildirilen engel yolu kapatıyor' diyor." |
 | **5. Algoritma karşılaştırma** | | |
 | 2:35–2:55 | Nereden: Rektörlük, Nereye: CBÜ Manisa Teknokent, **Rota bul**, **Algoritmaları karşılaştır** | "Rotayı kendi yazdığımız A* buluyor. Aynı soruyu Dijkstra'ya da soruyoruz." |
-| 2:55–3:10 | **Dijkstra noktaları** düğmesi | "Dijkstra her yöne bakarak 1097 nokta geziyor." |
+| 2:55–3:10 | **Dijkstra noktaları** düğmesi, ardından haritayı **−** ile bir kez uzaklaştırın | "Dijkstra her yöne bakarak 1097 nokta geziyor." |
 | 3:10–3:25 | **A\* noktaları** düğmesi | "A* hedefe doğru ilerliyor ve sadece 115 nokta geziyor. İkisi de aynı uzunlukta yolu buluyor." |
 | **6. CI/CD** | | |
 | 3:25–3:40 | GitHub Actions'ta yeşil koşu | "Her değişiklikte testler otomatik çalışıyor. Ana dala birleşen kod canlı siteye kendiliğinden kuruluyor." |
